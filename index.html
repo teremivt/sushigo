@@ -2853,7 +2853,7 @@ function resetToLobby(state){
   fresh.timeLimitSec = state.timeLimitSec != null ? state.timeLimitSec : null;
   fresh.menu = state.menu;
   fresh.menuName = state.menuName;
-  fresh.log = [SGE.logLine("次のゲームの準備ができました（参加者" + players.length + "人）。ホストが開始するのを待っています。")];
+  fresh.log = [SGE.logLine("次のゲームの準備ができました（参加者" + players.length + "人）。誰でも設定を変えて開始できます。")];
   for (var k in fresh) state[k] = fresh[k];
 }
 function mustPlayer(state, playerId){
@@ -2915,8 +2915,12 @@ function applyAction(act){
     }
     case "leave": {
       if (state.status === "playing") return "対戦中は退出できません";
-      if (act.playerId === state.hostId) return "ホストは退出できません（お店のリセットはできます）";
+      var wasHost = act.playerId === state.hostId;
       state.players = state.players.filter(function(p){ return p.playerId !== act.playerId; });
+      if (wasHost && state.players.length > 0){
+        var successor = state.players.find(function(p){ return !p.isBot; }) || state.players[0];
+        state.hostId = successor.playerId;
+      }
       return null;
     }
     case "rename": {
@@ -2935,7 +2939,6 @@ function applyAction(act){
       return null;
     }
     case "addBot": {
-      if (state.hostId !== act.playerId) return "CPUを追加できるのはホストだけです";
       if (state.status !== "lobby") return "対戦中は追加できません";
       if (state.players.length >= 8) return "満席です（最大8人）";
       var usedNames = {}; state.players.forEach(function(p){ usedNames[p.name] = true; });
@@ -2946,16 +2949,20 @@ function applyAction(act){
       return null;
     }
     case "removePlayer": {
-      if (state.hostId !== act.playerId) return "プレイヤーを外せるのはホストだけです";
       if (state.status !== "lobby") return "対戦中は外せません";
+      if (act.targetId === act.playerId) return "自分は外せません（退出を使ってください）";
       var target = state.players.find(function(p){ return p.playerId === act.targetId; });
       if (!target) return "そのプレイヤーはいません";
-      if (target.playerId === state.hostId) return "ホストは外せません";
+      var targetWasHost = target.playerId === state.hostId;
       state.players = state.players.filter(function(p){ return p.playerId !== target.playerId; });
+      if (targetWasHost && state.players.length > 0){
+        var nextHost = state.players.find(function(p){ return p.playerId === act.playerId && !p.isBot; })
+          || state.players.find(function(p){ return !p.isBot; }) || state.players[0];
+        state.hostId = nextHost.playerId;
+      }
       return null;
     }
     case "setMenu": {
-      if (state.hostId !== act.playerId) return "メニューを決められるのはホストだけです";
       if (state.status !== "lobby") return "対戦中はメニューを変えられません";
       if (act.presetId){
         var preset = SGE.PRESET_MENUS.find(function(m){ return m.id === act.presetId; });
@@ -2968,7 +2975,6 @@ function applyAction(act){
       return null;
     }
     case "setMode": {
-      if (state.hostId !== act.playerId) return "モードを決められるのはホストだけです";
       if (state.status !== "lobby") return "対戦中はモードを変えられません";
       state.mode = act.mode; state.allowDup = !!act.allowDup;
       state.menuName = act.mode === "category" ? "カテゴリ抽選メニュー"
@@ -2979,7 +2985,6 @@ function applyAction(act){
       return null;
     }
     case "setTimeLimit": {
-      if (state.hostId !== act.playerId) return "制限時間を決められるのはホストだけです";
       if (state.status !== "lobby") return "対戦中は制限時間を変えられません";
       state.timeLimitSec = act.seconds;
       state.log.push(SGE.logLine(act.seconds === null
@@ -2988,7 +2993,6 @@ function applyAction(act){
       return null;
     }
     case "start": {
-      if (state.hostId !== act.playerId) return "ゲームを開始できるのはホストだけです";
       if (state.status !== "lobby") return "すでに始まっています";
       if (state.players.length < 2) return "2人以上そろってから開始してください（CPUも追加できます）";
       if (state.mode === "classic"){
@@ -3057,8 +3061,10 @@ function connectMQTT(){
     client.subscribe(BASE + "/state", { qos:1 });
     client.subscribe(BASE + "/player/+", { qos:1 });
     client.subscribe(BASE + "/act", { qos:1 });
+    client.subscribe(BASE + "/sync", { qos:1 });
     client.subscribe(BASE + "/err/" + me.id, { qos:1 });
     if (entered) publishPresence();
+    requestSync();
     renderAll();
   });
   client.on("error", function(){ if (!connected && !fell){ fell = true; fallbackMQTT(); } });
@@ -3075,8 +3081,10 @@ function fallbackMQTT(){
     client.subscribe(BASE + "/state", { qos:1 });
     client.subscribe(BASE + "/player/+", { qos:1 });
     client.subscribe(BASE + "/act", { qos:1 });
+    client.subscribe(BASE + "/sync", { qos:1 });
     client.subscribe(BASE + "/err/" + me.id, { qos:1 });
     if (entered) publishPresence();
+    requestSync();
     renderAll();
   });
   client.on("close", function(){ if (connected){ connected = false; setNet("再接続中…", "wait"); } });
@@ -3086,6 +3094,18 @@ function publishPresence(){
   if (!entered || !me.name) return;
   presence[me.id] = { name: me.name, ts: Date.now(), joinTs: joinTs };
   pub(BASE + "/player/" + me.id, presence[me.id], true);
+}
+/* 状態の再送リクエスト：ブローカーの retained 配信に頼らず、後から来た人が
+   いま入店中のドライバから直接、現在の状態と presence を送ってもらう。
+   これがないと「先に1人入店すると、後から来た人に部屋が見えず入店できない」 */
+var syncRetryTimers = [];
+function requestSync(){
+  pub(BASE + "/sync", { from: me.id, ts: Date.now() }, false);
+  syncRetryTimers.forEach(function(t){ clearTimeout(t); });
+  syncRetryTimers = [
+    setTimeout(function(){ if (!stateReceived) pub(BASE + "/sync", { from: me.id, ts: Date.now() }, false); }, 900),
+    setTimeout(function(){ if (!stateReceived) pub(BASE + "/sync", { from: me.id, ts: Date.now() }, false); }, 2200)
+  ];
 }
 function publishState(){
   if (!G) return;
@@ -3158,6 +3178,13 @@ function onMessage(topic, payload){
     if (old && data.ts < old.ts) return;
     presence[pid] = { name: String(data.name || ""), ts: data.ts, joinTs: typeof data.joinTs === "number" ? data.joinTs : data.ts };
     renderAll();
+    return;
+  }
+  if (topic === BASE + "/sync"){
+    if (!data || data.from === me.id) return;
+    /* 後から来た人への応答：全員が presence を、ドライバが現在の状態を送り直す */
+    if (entered) publishPresence();
+    if (G && amDriver()) publishState();
     return;
   }
   if (topic === BASE + "/act"){
@@ -3240,7 +3267,7 @@ function renderEntry(){
   if (!roomKnown() || (!G && !stateReceived)){
     statusLine = "お店の様子を確認しています…";
   } else if (!G){
-    statusLine = "まだ誰も入店していません。最初に入店した人がホストになります。";
+    statusLine = "まだ誰も入店していません。";
   } else if (G.status === "playing"){
     statusLine = "いま対戦中です（ラウンド" + G.round + "・ターン" + G.turn + "・" + G.players.map(function(p){ return p.name; }).join("、") + "）。終わるまで待ってね。誰も接続していない場合は、しばらくすると自動でお店が壊れます。";
   } else if (G.status === "finished"){
@@ -3679,9 +3706,9 @@ function declHtml(v, meP){
 function lobbyHtml(v, meP, isHost){
   var h = '<section class="panel"><h2 class="sec fr">👥 参加者（' + v.players.length + '/8）</h2>';
   h += v.players.map(function(p){
-    return '<div class="prow"><span class="grow">' + esc(p.name) + (p.isBot ? "（CPU）" : "") + (p.isHost ? " ・ ホスト" : "") + (p.playerId === me.id ? " ・ あなた" : "") + '</span>'
+    return '<div class="prow"><span class="grow">' + esc(p.name) + (p.isBot ? "（CPU）" : "") + (p.playerId === me.id ? " ・ あなた" : "") + '</span>'
       + (p.playerId === me.id && !ui.renaming ? '<button type="button" class="btn" style="font-size:.75rem;min-height:2rem" data-act="rename-open">名前変更</button>' : "")
-      + (isHost && p.playerId !== me.id ? '<button type="button" class="btn" style="font-size:.75rem;min-height:2rem" data-act="remove-player" data-arg="' + esc(p.playerId) + '">外す</button>' : "")
+      + (p.playerId !== me.id ? '<button type="button" class="btn" style="font-size:.75rem;min-height:2rem" data-act="remove-player" data-arg="' + esc(p.playerId) + '">外す</button>' : "")
       + '</div>';
   }).join("");
   var ds = loadDeviceStats();
@@ -3691,7 +3718,7 @@ function lobbyHtml(v, meP, isHost){
       + '<button type="button" class="btn btn-acc fr" data-act="rename-yes">決定</button>'
       + '<button type="button" class="btn" data-act="rename-no">やめる</button></div>';
   }
-  if (isHost){
+  {
     h += '<div class="pillrow" style="margin:.5rem 0"><button type="button" class="btn fr" data-act="add-bot" ' + (v.players.length >= 8 ? "disabled" : "") + '>CPUを追加</button>'
       + '<button type="button" class="btn btn-acc fr" data-act="start" ' + (v.players.length < 2 ? "disabled" : "") + '>ゲーム開始</button></div>';
     if (v.players.length < 2) h += '<p class="xs dim" style="margin:0 0 .5rem">あと1人以上そろえば開始できます（CPUを追加してもOK）。</p>';
@@ -3733,13 +3760,8 @@ function lobbyHtml(v, meP, isHost){
         + '<button type="button" class="btn btn-acc fr" data-act="menu-apply" ' + (ui.cApps.length !== 3 || ui.cSpecs.length !== 2 ? "disabled" : "") + '>このメニューにする</button>'
         + '</div></details>';
     }
-  } else {
-    h += '<p class="small dim" style="margin:.5rem 0 0">ホストがモードとメニューを決めて開始するのを待っています。（モード：'
-      + (v.mode === "classic" ? "本家メニュー" : v.mode === "category" ? "カテゴリ抽選" : "完全ランダム")
-      + (v.mode !== "classic" && v.allowDup ? "・重複あり" : "")
-      + '・制限時間：' + (v.timeLimitSec === null ? "なし" : v.timeLimitSec + "秒") + '）</p>';
   }
-  if (!isHost) h += '<div style="margin-top:.75rem"><button type="button" class="btn" data-act="leave">退出する</button></div>';
+  h += '<div style="margin-top:.75rem"><button type="button" class="btn" data-act="leave">退出する</button></div>';
   return h + '</section>';
 }
 function menuPickerHtml(label, options, selected, act){
@@ -3784,7 +3806,7 @@ function resultsHtml(v, meP){
     }
     h += '<button type="button" class="btn" data-act="copy-results">結果をコピー</button>'
       + (ui.copied ? '<span class="small bold">コピーしました</span>' : "")
-      + (!meP.isHost ? '<button type="button" class="btn" data-act="leave">退出する</button>' : "")
+      + '<button type="button" class="btn" data-act="leave">退出する</button>'
       + '</div>';
   }
   return h + '</section>';
@@ -3945,6 +3967,7 @@ document.getElementById("btn-enter").addEventListener("click", function(){
   }
   if (!G && !stateReceived && Date.now() - connectAt < 2500){
     ui.enterPending = true; renderEntry();
+    requestSync();
     setTimeout(function(){
       if (!ui.enterPending) return;
       if (G){ document.getElementById("btn-enter").click(); return; }
