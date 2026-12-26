@@ -196,7 +196,7 @@
   <div class="panel hidden" id="entry-reset"></div>
   <footer class="arena">
     <p>テレみゲームアリーナ｜<a href="https://teremivt.github.io/" target="_blank" rel="noopener noreferrer">https://teremivt.github.io/</a></p>
-    <p class="xs dim" style="margin-top:.5rem">最終更新：12月27日 4:05</p>
+    <p class="xs dim" style="margin-top:.5rem">最終更新：12月27日 4:18</p>
   </footer>
 </main>
 
@@ -252,11 +252,15 @@
     pickCard: () => pickCard,
     projectedRoundScores: () => projectedRoundScores,
     resolveMenuChoice: () => resolveMenuChoice,
+    resolveOshinagaki: () => resolveOshinagaki,
     resolveTakeout: () => resolveTakeout,
+    resolveTasting: () => resolveTasting,
+    resolveYuba: () => resolveYuba,
     runBots: () => runBots,
     shuffle: () => shuffle,
     startGame: () => startGame,
     stateMenuTypes: () => stateMenuTypes,
+    useMyoga: () => useMyoga,
     validateMenu: () => validateMenu
   });
 
@@ -510,7 +514,7 @@
     { key: "n32", num: 232, name: "あん肝", category: "nigiri", copies: 6, color: "#6d4c41", headline: "マイナス持ちで加点", scoreText: "4点。自分の場にマイナス得点のカードがあれば追加3点。", base: 4 },
     { key: "n33", num: 233, name: "えぞばい貝", category: "nigiri", copies: 6, color: "#c0b3a6", headline: "3枚組がなければ加点", scoreText: "2点。自分の場に同名のカードが3枚以上なければ追加2点。", base: 2 },
     { key: "n34", num: 234, name: "漬けまぐろ", category: "nigiri", copies: 6, color: "#7a4f6d", headline: "前の枚数で加点", scoreText: "1点。取得直前に自分の場にあるにぎり1枚につき追加1点。最大5点。", base: 1 },
-    { key: "n35", num: 235, name: "みょうが", category: "nigiri", copies: 6, color: "#81c784", headline: "1枚を数えない特例", scoreText: "2点。自分の場ににぎり1枚を枚数判定から除外できる。得点は残る。", base: 2 },
+    { key: "n35", num: 235, name: "みょうが", category: "nigiri", copies: 6, color: "#81c784", headline: "取ったカードを無かったことに", scoreText: "2点。ラウンド中いつでも、自分の取ったカード1枚を捨てて「無かったこと」にできる（みょうが1枚につき1回）。", base: 2 },
     { key: "n36", num: 236, name: "芽ねぎ", category: "nigiri", copies: 6, color: "#a5d6a7", headline: "0点カードで加点", scoreText: "2点。自分の場に0点のカードが1枚以上あれば追加3点。", base: 2 },
     { key: "n37", num: 237, name: "さより", category: "nigiri", copies: 6, color: "#dce775", headline: "取らないターンが続くと", scoreText: "1点。にぎりを取らなかったターンが3ターン連続するたびに追加3点。重複計算なし。", base: 1 },
     { key: "n38", num: 238, name: "牛カルビ", category: "nigiri", copies: 6, color: "#a0522d", headline: "次ににぎりで下がる", scoreText: "4点。次のターンににぎりを取ると1点になる。", base: 4 },
@@ -528,14 +532,14 @@
     { key: "n50", num: 250, name: "黒むつ", category: "nigiri", copies: 6, color: "#ffcc80", headline: "最後がにぎりで加点", scoreText: "2点。最後のターンに取ったカードがにぎりなら追加4点。", base: 2 },
     { key: "n51", num: 251, name: "にんにくまぐろ", category: "nigiri", copies: 6, color: "#795548", headline: "指定した人にマイナス", scoreText: "2点。取得時、指定した他プレイヤー1人に−1点。", base: 2 },
     { key: "n52", num: 252, name: "おくら", category: "nigiri", copies: 6, color: "#a1887f", headline: "未完成セットで加点", scoreText: "2点。自分の場にある完成していないセット1組につき追加1点。最大5点。", base: 2 },
-    { key: "n53", num: 253, name: "湯葉", category: "nigiri", copies: 6, color: "#90a4ae", headline: "取る順番を入れ替え", scoreText: "2点。取得時、自分の場にあるにぎり1枚と、それ以外のカード1枚の取得順を入れ替えられる。", base: 2 },
+    { key: "n53", num: 253, name: "湯葉", category: "nigiri", copies: 6, color: "#90a4ae", headline: "誰かと1枚ずつ交換", scoreText: "2点。取得時、自分の取ったカード1枚と、誰か1人の取ったカード1枚を交換できる。", base: 2 },
     { key: "n54", num: 254, name: "かに", category: "nigiri", copies: 6, color: "#ffab91", headline: "次に渡す手札を指定", scoreText: "2点。取得時、次に渡す手札から1枚を指定。そのカードを次の人が取れば追加3点。", base: 2 },
     { key: "n55", num: 255, name: "シャコ", category: "nigiri", copies: 6, color: "#80cbc4", headline: "指定カードを避けて加点", scoreText: "2点。取得時に残りの手札からカードを1種類指定。以降、そのカードを1枚も取らなければ追加2点。", base: 2 },
     { key: "n56", num: 256, name: "鴨ロース", category: "nigiri", copies: 6, color: "#5d4037", headline: "回す方向を逆転", scoreText: "2点。次の手札の受け渡しに限り、全員の手札を回す方向を逆転させる。2人プレイでは手札を渡さない。", base: 2 },
     { key: "n57", num: 257, name: "ローストビーフ", category: "nigiri", copies: 6, color: "#8d6e63", headline: "捨てると加点", scoreText: "2点。取得時、自分の場の他のにぎり1枚を捨てると追加4点。", base: 2 },
     { key: "n58", num: 258, name: "鯨ベーコン", category: "nigiri", copies: 6, color: "#3e2723", headline: "指定の人のにぎりで加点", scoreText: "2点。取得時に他のプレイヤー1人を指定。その人が次のターンににぎりを取れば追加3点。", base: 2 },
     { key: "n59", num: 259, name: "たけのこ", category: "nigiri", copies: 6, color: "#c5e1a5", headline: "新しいジャンルで育つ", scoreText: "0点。取得後、自分がまだ持っていないジャンルのカードを取るたびに追加2点。最大8点。", base: 0 },
-    { key: "n60", num: 260, name: "和牛ユッケ", category: "nigiri", copies: 6, color: "#fff8e1", headline: "みんなの予想を外させる", scoreText: "自分以外の全員が、次のターンに自分がにぎりを取るか予想する。予想を外した人数×2点。最大8点。", base: 0 }
+    { key: "n60", num: 260, name: "和牛ユッケ", category: "nigiri", copies: 6, color: "#fff8e1", headline: "にぎり最終枚数を予想", scoreText: "取得時に、自分のこのラウンドのにぎり最終枚数を予想する。当たれば+5点。", base: 0 }
   ];
 
   // ../../home/hatch/workspace/ts-spaces/susigopatei/server/src/originals.ts
@@ -588,7 +592,8 @@
     n51: "player",
     n54: "handType",
     n55: "handType",
-    n57: "player"
+    n57: "player",
+    n60: "nigiriGuess"
   };
   var DECL_CATEGORIES = ["nigiri", "roll", "appetizer"];
   function validDeclaration(kind, decl, menuAppetizerTypes) {
@@ -1124,21 +1129,19 @@
         });
       case 126:
         return c.nigiriVar(me).size >= 2 ? 4 * n : 0;
-      case 127: {
-        if (app === 0)
-          return 0;
-        const seen = new Set;
-        let worst = Infinity;
-        for (const b of me.belt) {
-          if (categoryOf(b.type) !== "appetizer" || seen.has(b.type))
-            continue;
-          seen.add(b.type);
-          const cnt = c.count(me, b.type);
-          if (cnt > 0)
-            worst = Math.min(worst, roundTypeTotal(state, me, all, b.type, totalTurns) / cnt);
-        }
-        return (worst <= 0 ? 5 : 2) * n;
-      }
+      case 127:
+        return per((card) => {
+          if (!card.targetId)
+            return 0;
+          const t = me.belt.find((b) => b.id === card.targetId);
+          if (!t || t.flipped)
+            return 0;
+          const cnt = c.count(me, t.type);
+          if (cnt <= 0)
+            return 0;
+          const perPt = roundTypeTotal(state, me, all, t.type, totalTurns) / cnt;
+          return perPt <= 0 ? 5 : 2;
+        });
       case 128:
         return roll >= 3 && app >= 3 ? 5 * n : roll >= 2 && app >= 2 ? 3 * n : 0;
       case 129:
@@ -1176,25 +1179,29 @@
         return counts.size >= 2 && vals.every((v) => v === vals[0]) ? 4 * n : 0;
       }
       case 135:
-        return per((card) => c.cat(me, "appetizer") >= 1 ? card.fx ?? 0 : 0);
+        return per((card) => {
+          if (!card.targetId)
+            return 0;
+          const t = me.belt.find((b) => b.id === card.targetId);
+          if (!t || t.flipped)
+            return 0;
+          return card.fx ?? 0;
+        });
       case 136:
         return roll === 1 ? 4 * n : roll === 2 ? 2 * n : 0;
-      case 137: {
-        const seen = new Set;
-        let gain = 0;
-        for (const b of me.belt) {
-          if (b.type === key || seen.has(b.type))
-            continue;
-          seen.add(b.type);
-          const cnt = c.count(me, b.type);
+      case 137:
+        return per((card) => {
+          if (!card.targetId)
+            return 2;
+          const t = me.belt.find((b) => b.id === card.targetId);
+          if (!t || t.flipped)
+            return 0;
+          const cnt = c.count(me, t.type);
           if (cnt <= 0)
-            continue;
-          const tot = roundTypeTotal(state, me, all, b.type, totalTurns);
-          if (tot < 0)
-            gain = Math.max(gain, -tot / cnt);
-        }
-        return gain > 0 ? Math.round(gain) * n : 2 * n;
-      }
+            return 0;
+          const perPt = roundTypeTotal(state, me, all, t.type, totalTurns) / cnt;
+          return perPt < 0 ? Math.round(-perPt) : 0;
+        });
       case 138: {
         const myTypes = new Set(me.belt.filter((b) => categoryOf(b.type) === "appetizer").map((b) => b.type));
         let qual = 0;
@@ -1217,7 +1224,7 @@
           return kinds === 3 ? 8 : kinds === 2 ? 2 : 0;
         });
       case 144:
-        return 2 * n;
+        return per((card) => card.fx ?? 2);
       case 145:
         return nig + roll + app === 6 ? 5 * n : n;
       case 146:
@@ -1604,7 +1611,7 @@
           return Math.min(pts, 8);
         });
       case 60:
-        return 0;
+        return per((card) => card.decl != null && Number(card.decl) === nig ? 5 : 0);
       default:
         return 0;
     }
@@ -1928,6 +1935,9 @@
       uramakiNextPlace: 0,
       pendingMenus: [],
       pendingTakeouts: [],
+      pendingYubas: [],
+      pendingSwaps: [],
+      pendingTastings: [],
       lastRoundScores: null,
       lastRoundBelts: null,
       dessertScores: null,
@@ -1947,6 +1957,9 @@
     state.customTypes ??= [];
     state.customDraft ??= null;
     state.reservations ??= [];
+    state.pendingYubas ??= [];
+    state.pendingSwaps ??= [];
+    state.pendingTastings ??= [];
     state.passSkip ??= false;
     state.passReverse ??= false;
     state.roundHandSize ??= 0;
@@ -2102,6 +2115,9 @@
     state.uramakiNextPlace = 0;
     state.pendingMenus = [];
     state.pendingTakeouts = [];
+    state.pendingYubas = [];
+    state.pendingSwaps = [];
+    state.pendingTastings = [];
     state.phase = "pick";
     log(state, `ラウンド${state.round}開始（手札${size}枚）。カードを1枚選んでください。`);
     if (size < fullSize)
@@ -2143,10 +2159,44 @@
     }
     return def.name;
   }
+  var BELT_TARGET_TYPES = ["x127", "x135", "x137"];
+  function eligibleBeltTargets(state, player, type) {
+    if (type === "x127" || type === "x135")
+      return player.belt.filter((b) => !b.flipped && categoryOf(b.type) === "appetizer");
+    if (type === "x137") {
+      const totalTurns = roundTurns(state);
+      return player.belt.filter((b) => {
+        if (b.flipped || b.type === "x137")
+          return false;
+        if (player.belt.some((x) => x.type === "x137" && x.targetId === b.id))
+          return false;
+        const cnt = player.belt.filter((x) => x.type === b.type).length;
+        return cnt > 0 && roundTypeTotal(state, player, state.players, b.type, totalTurns) / cnt < 0;
+      });
+    }
+    return [];
+  }
+  function botBeltTarget(state, player, type) {
+    const elig = eligibleBeltTargets(state, player, type);
+    if (elig.length === 0)
+      return undefined;
+    const totalTurns = roundTurns(state);
+    const perPt = (b) => {
+      const cnt = player.belt.filter((x) => x.type === b.type).length;
+      return cnt > 0 ? roundTypeTotal(state, player, state.players, b.type, totalTurns) / cnt : 0;
+    };
+    if (type === "x127")
+      return elig.reduce((a, b) => perPt(b) < perPt(a) ? b : a).id;
+    if (type === "x137")
+      return elig.reduce((a, b) => perPt(b) < perPt(a) ? b : a).id;
+    return elig[0].id;
+  }
   function playCard(state, player, card, opts) {
     const belt = { ...card, turn: state.turn, round: state.round };
     if (opts?.declaration)
       belt.decl = opts.declaration;
+    if (BELT_TARGET_TYPES.includes(card.type) && opts?.specialOrderTargetId)
+      belt.targetId = opts.specialOrderTargetId;
     if (card.type === "x125") {
       if (state.deck.length > 0) {
         const di = Math.floor(Math.random() * state.deck.length);
@@ -2168,33 +2218,32 @@
       if (state.deck.length > 0) {
         const di = Math.floor(Math.random() * state.deck.length);
         const drawn = state.deck.splice(di, 1)[0];
-        const val = botCardValue(state, player, drawn);
-        if (val >= 2) {
-          belt.type = drawn.type;
-          belt.variant = drawn.variant;
-          belt.icons = drawn.icons;
-          log(state, `${player.name}：試食券で山札の「${cardLabel(drawn)}」と入れ替えた`);
-        } else {
-          state.deck.push(drawn);
-          belt.fx = 2;
-          log(state, `${player.name}：試食券で山札を見たが入れ替えなかった（2点）`);
-        }
+        belt.fx = 0;
+        state.pendingTastings = state.pendingTastings ?? [];
+        state.pendingTastings.push({ playerId: player.playerId, card: drawn, beltId: belt.id });
+        log(state, `${player.name}：試食券で山札から1枚引いた（自分だけが見て、場に出すか決める）`);
       } else {
         belt.fx = 2;
         log(state, `${player.name}：試食券を取ったが山札が空だった（2点）`);
       }
     }
     if (card.type === "x144") {
-      const top = state.deck.slice(0, 3);
-      if (top.length > 0) {
-        player.peek = { label: "おしながき：山札の上から3枚", cards: top.map((cc) => ({ ...cc })) };
-        log(state, `${player.name}：おしながきで山札の上から${top.length}枚を確認した`);
+      if (state.deck.length > 0 && player.hand.length > 0) {
+        const options = state.deck.splice(0, Math.min(3, state.deck.length));
+        belt.fx = 0;
+        state.pendingSwaps = state.pendingSwaps ?? [];
+        state.pendingSwaps.push({ playerId: player.playerId, options, beltId: belt.id });
+        log(state, `${player.name}：おしながきで山札の上から${options.length}枚を見た（手札と交換するか決める）`);
+      } else {
+        belt.fx = 2;
+        log(state, `${player.name}：おしながきを取ったが交換できなかった（2点）`);
       }
     }
     if (card.type === "x135") {
       const die = 1 + Math.floor(Math.random() * 6);
       belt.fx = die % 2 === 1 ? 5 : -1;
-      log(state, `${player.name}：七味唐辛子のサイコロは${die}（${die % 2 === 1 ? "奇数：前菜+5点" : "偶数：-1点"}）`);
+      const tgt = belt.targetId ? player.belt.find((b) => b.id === belt.targetId) : undefined;
+      log(state, `${player.name}：七味唐辛子のサイコロは${die}（${die % 2 === 1 ? "奇数：前菜+5点" : "偶数：-1点"}）${tgt ? `対象は「${cardLabel(tgt)}」` : "対象の前菜なし"}`);
     }
     if (card.type === "x121") {
       const target = belt.decl ? player.hand.find((cc) => cc.type === belt.decl) : undefined;
@@ -2266,6 +2315,14 @@
     }
     if (belt.type === "takeout") {
       state.pendingTakeouts.push(player.playerId);
+    }
+    if (belt.type === "n53") {
+      const canSwap = state.players.length >= 2 && state.players.some((p) => p !== player && (p.belt.length > 0 || p.pickedId));
+      if (canSwap) {
+        state.pendingYubas = state.pendingYubas ?? [];
+        state.pendingYubas.push(player.playerId);
+        log(state, `${player.name}：湯葉！自分のカード1枚と誰かのカード1枚を交換できる`);
+      }
     }
   }
   function misoCheck(state) {
@@ -2448,6 +2505,16 @@
       if (p && !p.isBot)
         out.add(p);
     }
+    for (const pid of state.pendingYubas ?? []) {
+      const p = state.players.find((x) => x.playerId === pid);
+      if (p && !p.isBot)
+        out.add(p);
+    }
+    for (const pend of [...(state.pendingSwaps ?? []), ...(state.pendingTastings ?? [])]) {
+      const p = state.players.find((x) => x.playerId === pend.playerId);
+      if (p && !p.isBot)
+        out.add(p);
+    }
     if (state.phase === "bonus") {
       for (const p of state.players)
         if (!p.isBot && !p.bonusDone)
@@ -2523,10 +2590,14 @@
         let acted = false;
         for (const p of state.players) {
           if ((p.isBot || auto.has(p.playerId)) && p.pickedId === null && p.hand.length > 0) {
+            if (p.isBot)
+              botMyoga(state, p);
             const card = botPickCard(state, p);
             p.pickedId = card.id;
             if (card.type === "specialorder")
               p.pendingSpecialTarget = botSpecialOrderTarget(p);
+            if (BELT_TARGET_TYPES.includes(card.type))
+              p.pendingSpecialTarget = botBeltTarget(state, p, card.type);
             if (DECLARATIONS[card.type])
               p.pendingDeclaration = botDeclaration(state, p, card.type);
             if (!p.isBot)
@@ -2542,7 +2613,7 @@
           return;
         continue;
       }
-      if (state.pendingMenus.length > 0 || state.pendingTakeouts.length > 0) {
+      if (anyPendings(state)) {
         let acted = false;
         for (const pm of [...state.pendingMenus]) {
           const p = state.players.find((x) => x.playerId === pm.playerId);
@@ -2564,7 +2635,37 @@
             acted = true;
           }
         }
-        if (state.pendingMenus.length === 0 && state.pendingTakeouts.length === 0) {
+        for (const pid of [...(state.pendingYubas ?? [])]) {
+          const p = state.players.find((x) => x.playerId === pid);
+          if (p && (p.isBot || auto.has(p.playerId))) {
+            const choice = p.isBot ? botYubaChoice(state, p) : null;
+            if (!p.isBot)
+              log(state, `${p.name} は応答がないため、湯葉は交換しなかった`);
+            resolveYuba(state, p, choice?.ownCardId ?? null, choice?.oppCardId ?? null);
+            acted = true;
+          }
+        }
+        for (const pend of [...(state.pendingSwaps ?? [])]) {
+          const p = state.players.find((x) => x.playerId === pend.playerId);
+          if (p && (p.isBot || auto.has(p.playerId))) {
+            const choice = p.isBot ? botOshinagakiChoice(state, p, pend) : null;
+            if (!p.isBot)
+              log(state, `${p.name} は応答がないため、おしながきは交換しなかった`);
+            resolveOshinagaki(state, p, choice?.deckCardId ?? null, choice?.handCardId ?? null);
+            acted = true;
+          }
+        }
+        for (const pend of [...(state.pendingTastings ?? [])]) {
+          const p = state.players.find((x) => x.playerId === pend.playerId);
+          if (p && (p.isBot || auto.has(p.playerId))) {
+            const accept = p.isBot ? botCardValue(state, p, pend.card) >= 2 : false;
+            if (!p.isBot)
+              log(state, `${p.name} は応答がないため、試食券は戻した`);
+            resolveTasting(state, p, accept);
+            acted = true;
+          }
+        }
+        if (!anyPendings(state)) {
           if (state.phase === "resolve")
             enterBonusOrPass(state);
           continue;
@@ -2590,7 +2691,7 @@
           }
         }
         if (state.players.every((p) => p.bonusDone)) {
-          if (state.pendingMenus.length === 0 && state.pendingTakeouts.length === 0)
+          if (!anyPendings(state))
             finishTurn(state);
           continue;
         }
@@ -2622,12 +2723,13 @@
   }
   function botBonus(state, player) {
     player.bonusDone = true;
+    botMyoga(state, player);
     const usable = usableBonus(state, player);
     if (!usable || player.hand.length === 0)
       return;
     if (usable.type === "chopsticks" && Math.random() < 0.6) {
       const card = botPickCard(state, player);
-      applyChopsticks(state, player, card.id, card.type === "specialorder" ? botSpecialOrderTarget(player) : undefined, DECLARATIONS[card.type] ? botDeclaration(state, player, card.type) : undefined);
+      applyChopsticks(state, player, card.id, card.type === "specialorder" ? botSpecialOrderTarget(player) : BELT_TARGET_TYPES.includes(card.type) ? botBeltTarget(state, player, card.type) : undefined, DECLARATIONS[card.type] ? botDeclaration(state, player, card.type) : undefined);
       return;
     }
     if (usable.type === "spoon") {
@@ -2702,12 +2804,17 @@
     let dist = 1;
     let note = "";
     if (state.passReverse) {
-      dir = -dir;
-      note = "（鴨ロースで逆転）";
+      if (n === 2) {
+        dist = 0;
+        note = "（鴨ロース：2人プレイでは手札を渡さない）";
+      } else {
+        dir = -dir;
+        note = "（鴨ロースで逆転）";
+      }
     }
     if (state.passSkip) {
       dist = n > 2 ? 2 : 0;
-      note += "（席替え札で2席先）";
+      note += n > 2 ? "（席替え札で2席先）" : "（席替え札：2人プレイでは手札を渡さない）";
     }
     state.passReverse = false;
     state.passSkip = false;
@@ -2804,6 +2911,20 @@
         newTarget = specialOrderTargetId;
       }
     }
+    if (BELT_TARGET_TYPES.includes(card.type)) {
+      if (player.blind) {
+        newTarget = botBeltTarget(state, player, card.type);
+      } else {
+        const elig = eligibleBeltTargets(state, player, card.type);
+        if (elig.length > 0) {
+          if (!specialOrderTargetId)
+            return "対象のカードを自分のベルトから選んでください";
+          if (!elig.some((b) => b.id === specialOrderTargetId))
+            return "そのカードは対象にできません";
+          newTarget = specialOrderTargetId;
+        }
+      }
+    }
     player.pendingDeclaration = newDeclaration;
     player.pendingSpecialTarget = newTarget;
     player.pickedId = cardId;
@@ -2828,12 +2949,203 @@
     player.pendingSpecialTarget = undefined;
     misoCheck(state);
     checkUramaki(state);
-    if (state.pendingMenus.length === 0 && state.pendingTakeouts.length === 0 && state.phase === "resolve") {
+    afterPendings(state);
+    return null;
+  }
+  function anyPendings(state) {
+    return state.pendingMenus.length > 0 || state.pendingTakeouts.length > 0 || (state.pendingYubas ?? []).length > 0 || (state.pendingSwaps ?? []).length > 0 || (state.pendingTastings ?? []).length > 0;
+  }
+  function afterPendings(state) {
+    if (!anyPendings(state) && state.phase === "resolve") {
       enterBonusOrPass(state);
     } else {
       runBots(state);
     }
+  }
+  function doYubaSwap(state, player, ownCard, oppPlayer, oppCard) {
+    const ownIdx = player.belt.indexOf(ownCard);
+    const oppIdx = oppPlayer.belt.indexOf(oppCard);
+    if (ownIdx < 0 || oppIdx < 0)
+      return false;
+    const t = ownCard.turn;
+    ownCard.turn = oppCard.turn;
+    oppCard.turn = t;
+    player.belt[ownIdx] = oppCard;
+    oppPlayer.belt[oppIdx] = ownCard;
+    return true;
+  }
+  function resolveYuba(state, player, ownCardId, oppCardId) {
+    const idx = (state.pendingYubas ?? []).indexOf(player.playerId);
+    if (idx < 0)
+      return "湯葉の交換待ちではありません";
+    state.pendingYubas.splice(idx, 1);
+    if (!ownCardId || !oppCardId) {
+      log(state, `${player.name}：湯葉は交換しなかった`);
+      afterPendings(state);
+      return null;
+    }
+    const ownCard = player.belt.find((b) => b.id === ownCardId);
+    if (!ownCard) {
+      log(state, `${player.name}：湯葉は交換しなかった`);
+      afterPendings(state);
+      return null;
+    }
+    let oppPlayer = null, oppCard = null;
+    for (const p of state.players) {
+      if (p === player)
+        continue;
+      const found = p.belt.find((b) => b.id === oppCardId);
+      if (found) {
+        oppPlayer = p;
+        oppCard = found;
+        break;
+      }
+    }
+    const ownLabel = cardLabel(ownCard), oppLabel = oppCard ? cardLabel(oppCard) : "";
+    if (!oppPlayer || !oppCard || !doYubaSwap(state, player, ownCard, oppPlayer, oppCard)) {
+      log(state, `${player.name}：湯葉は交換しなかった`);
+      afterPendings(state);
+      return null;
+    }
+    log(state, `${player.name}：湯葉で自分の「${ownLabel}」と${oppPlayer.name}の「${oppLabel}」を交換した`);
+    afterPendings(state);
     return null;
+  }
+  function botYubaChoice(state, player) {
+    const total = () => roundLinesFor(state, player).reduce((s, l) => s + l.points, 0);
+    let best = total(), bestOwn = null, bestOppPlayer = null, bestOpp = null;
+    for (const ownCard of [...player.belt]) {
+      for (const oppPlayer of state.players) {
+        if (oppPlayer === player)
+          continue;
+        for (const oppCard of [...oppPlayer.belt]) {
+          if (!doYubaSwap(state, player, ownCard, oppPlayer, oppCard))
+            continue;
+          const t = total();
+          doYubaSwap(state, player, oppCard, oppPlayer, ownCard);
+          if (t > best) {
+            best = t;
+            bestOwn = ownCard;
+            bestOppPlayer = oppPlayer;
+            bestOpp = oppCard;
+          }
+        }
+      }
+    }
+    return bestOwn ? { ownCardId: bestOwn.id, oppCardId: bestOpp.id } : null;
+  }
+  function resolveOshinagaki(state, player, deckCardId, handCardId) {
+    const pend = (state.pendingSwaps ?? []).find((x) => x.playerId === player.playerId);
+    if (!pend)
+      return "おしながきの交換待ちではありません";
+    state.pendingSwaps = state.pendingSwaps.filter((x) => x !== pend);
+    const beltCard = player.belt.find((b) => b.id === pend.beltId);
+    const opt = deckCardId ? pend.options.find((c) => c.id === deckCardId) : undefined;
+    const handIdx = handCardId ? player.hand.findIndex((c) => c.id === handCardId) : -1;
+    if (opt && handIdx >= 0) {
+      const handCard = player.hand[handIdx];
+      player.hand[handIdx] = opt;
+      state.deck.push(...pend.options.filter((c) => c !== opt));
+      state.deck.push(handCard);
+      if (beltCard)
+        beltCard.fx = 0;
+      log(state, `${player.name}：おしながきで手札の「${cardLabel(handCard)}」と山札の「${cardLabel(opt)}」を交換した`);
+    } else {
+      state.deck.push(...pend.options);
+      if (beltCard)
+        beltCard.fx = 2;
+      log(state, `${player.name}：おしながきは交換しなかった（2点）`);
+    }
+    afterPendings(state);
+    return null;
+  }
+  function botOshinagakiChoice(state, player, pend) {
+    if (!pend || player.hand.length === 0)
+      return null;
+    let bestOpt = null, bestVal = -Infinity;
+    for (const c of pend.options) {
+      const v = botCardValue(state, player, c);
+      if (v > bestVal) {
+        bestVal = v;
+        bestOpt = c;
+      }
+    }
+    let worstHand = null, worstVal = Infinity;
+    for (const c of player.hand) {
+      const v = botCardValue(state, player, c);
+      if (v < worstVal) {
+        worstVal = v;
+        worstHand = c;
+      }
+    }
+    return bestOpt && worstHand && bestVal > worstVal + 0.5 ? { deckCardId: bestOpt.id, handCardId: worstHand.id } : null;
+  }
+  function resolveTasting(state, player, accept) {
+    const pend = (state.pendingTastings ?? []).find((x) => x.playerId === player.playerId);
+    if (!pend)
+      return "試食券の選択待ちではありません";
+    state.pendingTastings = state.pendingTastings.filter((x) => x !== pend);
+    const beltCard = player.belt.find((b) => b.id === pend.beltId);
+    if (accept && beltCard) {
+      beltCard.type = pend.card.type;
+      beltCard.variant = pend.card.variant;
+      beltCard.icons = pend.card.icons;
+      delete beltCard.fx;
+      log(state, `${player.name}：試食券で引いた「${cardLabel(pend.card)}」を場に出した`);
+    } else {
+      state.deck.push(pend.card);
+      state.deck = shuffle(state.deck);
+      if (beltCard)
+        beltCard.fx = 2;
+      log(state, `${player.name}：試食券で引いた「${cardLabel(pend.card)}」は戻した（2点）`);
+    }
+    afterPendings(state);
+    return null;
+  }
+  function doMyoga(state, player, myoga, target) {
+    const idx = player.belt.indexOf(target);
+    if (idx < 0)
+      return false;
+    player.belt.splice(idx, 1);
+    myoga.myogaUsed = true;
+    state.discardCount += 1;
+    log(state, `${player.name}：みょうがで「${cardLabel(target)}」を捨てて無かったことにした`);
+    return true;
+  }
+  function useMyoga(state, player, myogaId, targetId) {
+    if (state.phase !== "pick" && state.phase !== "bonus")
+      return "今はみょうがを使えません";
+    const myoga = player.belt.find((b) => b.id === myogaId && b.type === "n35" && !b.myogaUsed);
+    if (!myoga)
+      return "使えるみょうががありません";
+    const target = player.belt.find((b) => b.id === targetId && b.id !== myogaId);
+    if (!target)
+      return "捨てるカードが場にありません";
+    doMyoga(state, player, myoga, target);
+    runBots(state);
+    return null;
+  }
+  function botMyoga(state, player) {
+    const myoga = player.belt.find((b) => b.type === "n35" && !b.myogaUsed);
+    if (!myoga)
+      return;
+    const total = () => roundLinesFor(state, player).reduce((s, l) => s + l.points, 0);
+    const base = total();
+    let bestTarget = null, best = base;
+    for (const target of [...player.belt]) {
+      if (target.id === myoga.id)
+        continue;
+      const idx = player.belt.indexOf(target);
+      player.belt.splice(idx, 1);
+      const t = total();
+      player.belt.splice(idx, 0, target);
+      if (t > best) {
+        best = t;
+        bestTarget = target;
+      }
+    }
+    if (bestTarget)
+      doMyoga(state, player, myoga, bestTarget);
   }
   function resolveTakeout(state, player, cardIds) {
     const idx = state.pendingTakeouts.indexOf(player.playerId);
@@ -2848,11 +3160,7 @@
       }
     }
     log(state, `${player.name}：おもちかえりで${flipped}枚を裏返した（各2点）`);
-    if (state.pendingMenus.length === 0 && state.pendingTakeouts.length === 0 && state.phase === "resolve") {
-      enterBonusOrPass(state);
-    } else {
-      runBots(state);
-    }
+    afterPendings(state);
     return null;
   }
   function bonusPass(state, player) {
@@ -2893,6 +3201,15 @@
       const target = player.belt.find((b) => b.id === specialOrderTargetId && !b.flipped && b.type !== "takeout" && b.type !== "menu" && b.type !== "specialorder");
       if (!target)
         return "コピーできるカードが場にありません";
+    }
+    if (card && BELT_TARGET_TYPES.includes(card.type)) {
+      const elig = eligibleBeltTargets(state, player, card.type);
+      if (elig.length > 0) {
+        if (!specialOrderTargetId)
+          return "対象のカードを自分のベルトから選んでください";
+        if (!elig.some((b) => b.id === specialOrderTargetId))
+          return "そのカードは対象にできません";
+      }
     }
     if (card) {
       const declKind = DECLARATIONS[card.type];
@@ -3427,6 +3744,12 @@ function beltView(card, belt){
   v.copied = !!card.copied;
   v.turn = card.turn;
   v.declLabel = declLabel(card);
+  v.myogaUsed = !!card.myogaUsed;
+  v.targetLabel = null;
+  if (card.targetId){
+    var t = belt.find(function(x){ return x.id === card.targetId; });
+    if (t) v.targetLabel = "対象：" + SGE.cardLabel(t) + (card.type === "x135" && card.fx != null ? "（サイコロ" + (card.fx > 0 ? "+5点" : "−1点") + "）" : "");
+  }
   return v;
 }
 function buildView(state, viewerId){
@@ -3457,7 +3780,7 @@ function buildView(state, viewerId){
         blind: blindNow
       };
     }),
-    myPendingMenu: null, myPendingTakeout: false, pendingNames: [],
+    myPendingMenu: null, myPendingTakeout: false, myPendingYuba: false, myPendingOshinagaki: null, myPendingTasting: null, pendingNames: [],
     autoAdvanceInSec: SGE.autoAdvanceInSec(state),
     timeLimitSec: state.timeLimitSec != null ? state.timeLimitSec : null,
     myPeek: null, peekedPick: null, peekedPicks: [], custom: null,
@@ -3470,8 +3793,15 @@ function buildView(state, viewerId){
   var pm = state.pendingMenus.find(function(x){ return x.playerId === viewerId; });
   if (pm) view.myPendingMenu = { options: pm.options.map(cardView) };
   view.myPendingTakeout = state.pendingTakeouts.indexOf(viewerId) >= 0;
+  view.myPendingYuba = (state.pendingYubas || []).indexOf(viewerId) >= 0;
+  var psw = (state.pendingSwaps || []).find(function(x){ return x.playerId === viewerId; });
+  if (psw) view.myPendingOshinagaki = { options: psw.options.map(cardView) };
+  var pta = (state.pendingTastings || []).find(function(x){ return x.playerId === viewerId; });
+  if (pta) view.myPendingTasting = { card: cardView(pta.card) };
   view.pendingNames = state.pendingMenus.map(function(x){ var p = state.players.find(function(y){ return y.playerId === x.playerId; }); return p ? p.name : ""; })
     .concat(state.pendingTakeouts.map(function(pid){ var p = state.players.find(function(y){ return y.playerId === pid; }); return p ? p.name : ""; }))
+    .concat((state.pendingYubas || []).map(function(pid){ var p = state.players.find(function(y){ return y.playerId === pid; }); return p ? p.name : ""; }))
+    .concat((state.pendingSwaps || []).concat(state.pendingTastings || []).map(function(x){ var p = state.players.find(function(y){ return y.playerId === x.playerId; }); return p ? p.name : ""; }))
     .filter(function(n){ return n !== ""; });
   var meP = state.players.find(function(p){ return p.playerId === viewerId; });
   if (meP && meP.peek) view.myPeek = { label: meP.peek.label, cards: meP.peek.cards.map(cardView) };
@@ -3491,6 +3821,7 @@ function buildView(state, viewerId){
 /* ================= ローカルUI状態 ================= */
 var ui = {
   selected:null, target:null, decl:null, declSide:"left", menuSelected:null, takeoutIds:[],
+  yubaOwn:null, yubaOpp:null, oshOpt:null, oshHand:null, myogaTarget:null,
   bonusMode:null, spoonAsk:"nigiri",
   confirmReset:false, confirmDelete:false, confirmReopen:false, copied:false, logMineOnly:false,
   renaming:false, renameText:"", notice:"", entryNotice:"", enterPending:false,
@@ -3502,7 +3833,8 @@ var APPETIZERS = ["tempura","sashimi","dumpling","eel","tofu","onigiri","edamame
 var SPECIALS = ["chopsticks","soysauce","tea","menu","spoon","specialorder","takeout","wasabi","sake","gari"];
 var DESSERTS = ["pudding","gtic","fruit"];
 var DISH_NAMES = { maki:"まきずし", temaki:"てまき", uramaki:"うらまき", tempura:"てんぷら", sashimi:"さしみ", dumpling:"ぎょうざ", eel:"うなぎ", tofu:"とうふ", onigiri:"おにぎり", edamame:"えだまめ", miso:"みそしる", futomaki:"太巻き", inarisukeroku:"いなり（助六）", inari:"いなり", chopsticks:"おはし", soysauce:"しょうゆ", tea:"おちゃ", menu:"メニュー", spoon:"スプーン", specialorder:"とくべつちゅうもん", takeout:"おもちかえり", wasabi:"わさび", sake:"お酒", gari:"ガリ", pudding:"プリン", gtic:"まっちゃアイス", fruit:"フルーツ" };
-var DECL_KIND = { x121:"reserveType", x122:"neighborCategory", x141:"menuType", x142:"category", x148:"category", x151:"side", x161:"menuType", x164:"menuType", x166:"category2", n22:"player", n28:"nigiriGuess", n43:"side", n51:"player", n54:"handType", n55:"handType", n57:"player" };
+var DECL_KIND = { x121:"reserveType", x122:"neighborCategory", x141:"menuType", x142:"category", x148:"category", x151:"side", x161:"menuType", x164:"menuType", x166:"category2", n22:"player", n28:"nigiriGuess", n43:"side", n51:"player", n54:"handType", n55:"handType", n57:"player", n60:"nigiriGuess" };
+var BELT_TARGET_CLIENT = ["x127", "x135", "x137"];
 var DECL_CATS = [ {key:"nigiri",label:"握り"}, {key:"roll",label:"巻き寿司"}, {key:"appetizer",label:"前菜"} ];
 var PRESET_LIST = [ ["first","はじめてのごはん"],["sushigo","スシゴー！"],["sampler","パーティーサンプラー"],["master","マスターメニュー"],["points","ポイントプラッター"],["cutthroat","きりこみコンボ"],["banquet","ビッグバンケット"],["dinner2","ふたりディナー"] ];
 var BOT_NAMES = ["えびみ","たこみ","いかみ","さばみ","まぐろみ","うにみ","あなごみ"];
@@ -3801,6 +4133,22 @@ function applyAction(act){
     case "chooseTakeout": {
       mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
       return SGE.resolveTakeout(state, mp.player, act.cardIds || []);
+    }
+    case "chooseYuba": {
+      mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
+      return SGE.resolveYuba(state, mp.player, act.ownCardId || null, act.oppCardId || null);
+    }
+    case "chooseOshinagaki": {
+      mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
+      return SGE.resolveOshinagaki(state, mp.player, act.deckCardId || null, act.handCardId || null);
+    }
+    case "chooseTasting": {
+      mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
+      return SGE.resolveTasting(state, mp.player, !!act.accept);
+    }
+    case "useMyoga": {
+      mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
+      return SGE.useMyoga(state, mp.player, act.myogaId, act.cardId);
     }
     case "bonusPass": {
       mp = mustPlayer(state, act.playerId); if (mp.err) return mp.err;
@@ -4120,7 +4468,7 @@ function phaseTextFor(v, meP){
     return waiting.length > 0 ? waiting.join("、") + " が選ぶのを待っています…" : "全員が選ぶのを待っています…";
   }
   if (v.phase === "resolve"){
-    var mine = v.myPendingMenu ? "メニューで引いた4枚から1枚選んでください" : v.myPendingTakeout ? "おもちかえりで裏返すカードを選んでください" : null;
+    var mine = v.myPendingMenu ? "メニューで引いた4枚から1枚選んでください" : v.myPendingTakeout ? "おもちかえりで裏返すカードを選んでください" : v.myPendingYuba ? "湯葉で交換するカードを選んでください" : v.myPendingOshinagaki ? "おしながきで交換するカードを選んでください" : v.myPendingTasting ? "試食券で引いたカードを場に出すか選んでください" : null;
     if (mine){
       var othersPending = v.pendingNames.some(function(n){ return n !== meP.name; });
       return othersPending ? mine : "あとはあなただけ！" + mine;
@@ -4128,7 +4476,7 @@ function phaseTextFor(v, meP){
     return v.pendingNames.length > 0 ? v.pendingNames.join("、") + " の選択を待っています…" : "特殊カードの処理中…";
   }
   if (v.phase === "bonus"){
-    var mine2 = v.myPendingMenu ? "メニューで引いた4枚から1枚選んでください" : v.myPendingTakeout ? "おもちかえりで裏返すカードを選んでください" : null;
+    var mine2 = v.myPendingMenu ? "メニューで引いた4枚から1枚選んでください" : v.myPendingTakeout ? "おもちかえりで裏返すカードを選んでください" : v.myPendingYuba ? "湯葉で交換するカードを選んでください" : v.myPendingOshinagaki ? "おしながきで交換するカードを選んでください" : v.myPendingTasting ? "試食券で引いたカードを場に出すか選んでください" : null;
     if (mine2){
       var op2 = v.pendingNames.some(function(n){ return n !== meP.name; });
       return op2 ? mine2 : "あとはあなただけ！" + mine2;
@@ -4151,6 +4499,8 @@ function chipHtml(c, opts){
   var tags = "";
   if (opts.fresh) tags += '<span class="tag tag-new">NEW</span>';
   if (c.declLabel) tags += '<span class="tag tag-decl">' + esc(c.declLabel) + '</span>';
+  if (c.targetLabel) tags += '<span class="tag tag-decl">' + esc(c.targetLabel) + '</span>';
+  if (c.type === "n35" && c.myogaUsed) tags += '<span class="tag tag-flip">みょうが使用済み</span>';
   if (c.copied) tags += '<span class="tag tag-copy">コピー</span>';
   if (c.flipped) tags += '<span class="tag tag-flip">裏・2点</span>';
   var cls = "chip" + (opts.highlight ? " hl" : "") + (opts.fresh ? " fresh" : "") + (c.flipped ? " flipped" : "");
@@ -4187,10 +4537,11 @@ function renderRoom(force){
     ui.phaseKey = phaseKey;
     ui.selected = null; ui.target = null; ui.decl = null; ui.declSide = "left";
     ui.menuSelected = null; ui.takeoutIds = []; ui.bonusMode = null; ui.confirmReopen = false; ui.notice = "";
+    ui.yubaOwn = null; ui.yubaOpp = null; ui.oshOpt = null; ui.oshHand = null; ui.myogaTarget = null;
   }
 
   /* 状態変化の効果音 */
-  var snap = { phase: v.phase, turn: v.turn, round: v.round, picked: !!meP.picked, status: v.status, myPending: !!v.myPendingMenu || v.myPendingTakeout, bonusUsable: !!meP.bonusUsable, autoSec: v.autoAdvanceInSec, playerCount: v.players.length, isHost: isHost };
+  var snap = { phase: v.phase, turn: v.turn, round: v.round, picked: !!meP.picked, status: v.status, myPending: !!v.myPendingMenu || v.myPendingTakeout || v.myPendingYuba || !!v.myPendingOshinagaki || !!v.myPendingTasting, bonusUsable: !!meP.bonusUsable, autoSec: v.autoAdvanceInSec, playerCount: v.players.length, isHost: isHost };
   var prev = prevSnap;
   prevSnap = snap;
   if (prev){
@@ -4225,7 +4576,7 @@ function renderRoom(force){
   if (v.status === "finished") title = "結果発表｜" + base;
   else if (v.status === "playing" && v.phase === "roundEnd") title = "ラウンド" + v.round + "の結果｜" + base;
   else if (v.status === "playing"){
-    var myTurn = (v.phase === "pick" && !meP.picked) || !!v.myPendingMenu || v.myPendingTakeout || (v.phase === "bonus" && meP.bonusUsable);
+    var myTurn = (v.phase === "pick" && !meP.picked) || !!v.myPendingMenu || v.myPendingTakeout || v.myPendingYuba || !!v.myPendingOshinagaki || !!v.myPendingTasting || (v.phase === "bonus" && meP.bonusUsable);
     title = myTurn ? "あなたの番です｜" + base : "対戦中｜" + base;
   } else if (v.phase === "lobby") title = "ロビー（" + v.players.length + "人）｜" + base;
   document.title = title;
@@ -4241,7 +4592,9 @@ function renderRoom(force){
     return oa - ob || a.label.localeCompare(b.label, "ja");
   });
   var selectedCard = meP.hand.find(function(c){ return c.id === ui.selected; }) || null;
-  var needsTarget = !!selectedCard && selectedCard.type === "specialorder";
+  var needsTarget = !!selectedCard && (selectedCard.type === "specialorder" || BELT_TARGET_CLIENT.indexOf(selectedCard.type) >= 0);
+  var myogaCard = (v.phase === "pick" || v.phase === "bonus") ? (meP.belt.find(function(b){ return b.type === "n35" && !b.myogaUsed; }) || null) : null;
+  var myogaTargets = myogaCard ? meP.belt.filter(function(b){ return b.id !== myogaCard.id; }) : [];
   var declKind = selectedCard ? DECL_KIND[selectedCard.type] : null;
   var declarationValue = !declKind ? null
     : declKind === "neighborCategory" ? (ui.decl ? ui.declSide + ":" + ui.decl : null)
@@ -4252,10 +4605,11 @@ function renderRoom(force){
   var spoonNeedsTarget = ui.bonusMode === "spoon" && ui.spoonAsk === "specialorder";
   RV = { v: v, me: meP, isHost: isHost, leftPlayer: leftPlayer, rightPlayer: rightPlayer, sortedHand: sortedHand,
     selectedCard: selectedCard, needsTarget: needsTarget, declKind: declKind, declarationValue: declarationValue,
-    canConfirmPick: canConfirmPick, menuOptCard: menuOptCard, menuNeedsTarget: menuNeedsTarget, spoonNeedsTarget: spoonNeedsTarget };
+    canConfirmPick: canConfirmPick, menuOptCard: menuOptCard, menuNeedsTarget: menuNeedsTarget, spoonNeedsTarget: spoonNeedsTarget,
+    myogaCard: myogaCard, myogaTargets: myogaTargets };
 
   var vStable = {}; for (var sk in v) if (sk !== "autoAdvanceInSec") vStable[sk] = v[sk];
-  var stable = JSON.stringify([vStable, ui.selected, ui.target, ui.decl, ui.declSide, ui.menuSelected, ui.takeoutIds, ui.bonusMode, ui.spoonAsk, ui.confirmDelete, ui.confirmReopen, ui.renaming, ui.logMineOnly, ui.notice, ui.copied, soundOn(), vibeOn(), ui.cRoll, ui.cApps, ui.cSpecs, ui.cDessert, ui.cCustom, v.custom]);
+  var stable = JSON.stringify([vStable, ui.selected, ui.target, ui.decl, ui.declSide, ui.menuSelected, ui.takeoutIds, ui.bonusMode, ui.spoonAsk, ui.confirmDelete, ui.confirmReopen, ui.renaming, ui.logMineOnly, ui.notice, ui.copied, soundOn(), vibeOn(), ui.cRoll, ui.cApps, ui.cSpecs, ui.cDessert, ui.cCustom, v.custom, ui.yubaOwn, ui.yubaOpp, ui.oshOpt, ui.oshHand, ui.myogaTarget]);
   if (!force && stable === lastStableJson){ updateBannerBits(v); return; }
   lastStableJson = stable;
 
@@ -4309,7 +4663,7 @@ function renderRoom(force){
   /* 自分の手札 */
   if (v.status === "playing"){
     h += '<section style="margin-bottom:1rem"><h2 class="fr" style="font-size:.875rem;margin:0 0 .25rem">あなたの手札（' + meP.hand.length + '枚・このラウンドあと' + meP.hand.length + 'ターン）</h2>';
-    if (needsTarget && (canConfirmPick || (v.phase === "bonus" && ui.bonusMode === "chopsticks"))) h += '<p class="small bold" style="color:var(--accent);margin:0 0 .25rem">コピーするカードを自分のベルトからタップしてください</p>';
+    if (needsTarget && (canConfirmPick || (v.phase === "bonus" && ui.bonusMode === "chopsticks"))) h += '<p class="small bold" style="color:var(--accent);margin:0 0 .25rem">' + (selectedCard && selectedCard.type === "specialorder" ? "コピーするカードを自分のベルトからタップしてください" : "対象にするカードを自分のベルトからタップしてください") + '</p>';
     if (declKind && (canConfirmPick || (v.phase === "bonus" && ui.bonusMode === "chopsticks"))) h += declHtml(v, meP);
     /* 手札が新しいものに替わったときだけ、手札全体を右からスライドインさせる。公開フェーズでは左へ流れていく */
     var handSig = sortedHand.map(function(c){ return c.id; }).join(",");
@@ -4380,6 +4734,51 @@ function renderRoom(force){
       + '<p class="xs dim" style="margin:0 0 .5rem">前のターンまでに取ったカードだけ裏返せます。デザートは終了時の得点用なので裏返せません。わさびに乗ったにぎりと、そのわさびも裏返せません。選ばなくてもOK。</p>'
       + '<div class="chips" style="margin-bottom:.5rem">' + flippable.map(function(c){ return chipHtml(c, { highlight: ui.takeoutIds.indexOf(c.id) >= 0, act: "takeout-toggle", aria: c.label + "を裏返し対象に選ぶ" }); }).join("") + '</div>'
       + '<button type="button" class="btn btn-acc fr" data-act="takeout-confirm">' + (ui.takeoutIds.length > 0 ? ui.takeoutIds.length + "枚を裏返す" : "裏返さない") + '</button></section>';
+  }
+
+  /* 湯葉の交換 */
+  if (v.myPendingYuba){
+    h += '<section class="panel panel-acc"><h2 class="sec fr">湯葉：自分のカード1枚と誰かのカード1枚を交換</h2>'
+      + '<p class="xs dim" style="margin:0 0 .5rem">まず自分のベルトから出すカードを、次に相手のベルトから欲しいカードを選んでください。交換しなくてもOK。</p>'
+      + '<p class="small bold" style="margin:0 0 .25rem">あなたのベルト</p>'
+      + '<div class="chips" style="margin-bottom:.5rem">' + meP.belt.map(function(c){ return chipHtml(c, { highlight: ui.yubaOwn === c.id, act: "yuba-own", aria: c.label + "を交換に出す" }); }).join("") + '</div>';
+    v.players.forEach(function(p){
+      if (p.playerId === me.id || p.belt.length === 0) return;
+      h += '<p class="small bold" style="margin:0 0 .25rem">' + esc(p.name) + 'のベルト</p>'
+        + '<div class="chips" style="margin-bottom:.5rem">' + p.belt.map(function(c){ return chipHtml(c, { highlight: ui.yubaOpp === c.id, act: "yuba-opp", aria: p.name + "の" + c.label + "を交換で受け取る" }); }).join("") + '</div>';
+    });
+    h += '<div class="pillrow"><button type="button" class="btn btn-acc fr" data-act="yuba-confirm" ' + (!ui.yubaOwn || !ui.yubaOpp ? "disabled" : "") + '>この2枚を交換する</button>'
+      + '<button type="button" class="btn fr" data-act="yuba-skip">交換しない</button></div></section>';
+  }
+
+  /* おしながきの交換 */
+  if (v.myPendingOshinagaki){
+    h += '<section class="panel panel-acc"><h2 class="sec fr">おしながき：山札の3枚から1枚を手札と交換</h2>'
+      + '<p class="xs dim" style="margin:0 0 .5rem">山札のカードを1枚と、交換に出す手札を1枚選んでください。交換しなければ、おしながきは2点になります。</p>'
+      + '<p class="small bold" style="margin:0 0 .25rem">山札の上から3枚（あなただけに見えています）</p>'
+      + '<div class="pillrow" style="margin-bottom:.5rem">' + v.myPendingOshinagaki.options.map(function(c){ return handCardHtml(c, { selected: ui.oshOpt === c.id, act: "osh-opt" }); }).join("") + '</div>'
+      + '<p class="small bold" style="margin:0 0 .25rem">交換に出す手札</p>'
+      + '<div class="pillrow" style="margin-bottom:.5rem">' + meP.hand.map(function(c){ return handCardHtml(c, { selected: ui.oshHand === c.id, act: "osh-hand" }); }).join("") + '</div>'
+      + '<div class="pillrow"><button type="button" class="btn btn-acc fr" data-act="osh-confirm" ' + (!ui.oshOpt || !ui.oshHand ? "disabled" : "") + '>この2枚を交換する</button>'
+      + '<button type="button" class="btn fr" data-act="osh-skip">交換しない（2点）</button></div></section>';
+  }
+
+  /* 試食券 */
+  if (v.myPendingTasting){
+    var tc = v.myPendingTasting.card;
+    h += '<section class="panel panel-acc"><h2 class="sec fr">試食券：引いたカードを場に出しますか？</h2>'
+      + '<p class="xs dim" style="margin:0 0 .5rem">山札から引いたカードです（あなただけに見えています）。場に出すと試食券の代わりにそのカードになります。戻すと試食券は2点になります。</p>'
+      + '<div class="pillrow" style="margin-bottom:.5rem">' + handCardHtml(tc, { act: "taste-none" }) + '</div>'
+      + '<div class="pillrow"><button type="button" class="btn btn-acc fr" data-act="taste-accept">「' + esc(tc.label) + '」を場に出す</button>'
+      + '<button type="button" class="btn fr" data-act="taste-decline">戻して2点にする</button></div></section>';
+  }
+
+  /* みょうが（ラウンド中いつでも） */
+  if (myogaCard && myogaTargets.length > 0 && (v.phase === "pick" || v.phase === "bonus")){
+    h += '<section class="panel panel-acc"><h2 class="sec fr">みょうが：取ったカード1枚を無かったことにできる</h2>'
+      + '<p class="xs dim" style="margin:0 0 .5rem">捨てるカードを1枚選んでください。捨てたカードは得点計算から消えます。みょうが1枚につき1回だけ使えます。</p>'
+      + '<div class="chips" style="margin-bottom:.5rem">' + myogaTargets.map(function(c){ return chipHtml(c, { highlight: ui.myogaTarget === c.id, act: "myoga-select", aria: c.label + "を捨てる" }); }).join("") + '</div>'
+      + '<button type="button" class="btn btn-acc fr" data-act="myoga-use" ' + (!ui.myogaTarget ? "disabled" : "") + '>みょうがでこのカードを捨てる</button></section>';
   }
 
   /* ボーナス宣言 */
@@ -4762,6 +5161,30 @@ document.addEventListener("click", function(e){
     case "takeout-confirm":
       sendAction("chooseTakeout", { cardIds: ui.takeoutIds.slice() });
       break;
+    case "yuba-own": ui.yubaOwn = arg; renderRoom(true); break;
+    case "yuba-opp": ui.yubaOpp = arg; renderRoom(true); break;
+    case "yuba-confirm": {
+      var yo = ui.yubaOwn, yp = ui.yubaOpp; ui.yubaOwn = null; ui.yubaOpp = null;
+      sendAction("chooseYuba", { ownCardId: yo, oppCardId: yp });
+      break;
+    }
+    case "yuba-skip": ui.yubaOwn = null; ui.yubaOpp = null; sendAction("chooseYuba", { ownCardId: null, oppCardId: null }); break;
+    case "osh-opt": ui.oshOpt = arg; renderRoom(true); break;
+    case "osh-hand": ui.oshHand = arg; renderRoom(true); break;
+    case "osh-confirm": {
+      var oo = ui.oshOpt, oh = ui.oshHand; ui.oshOpt = null; ui.oshHand = null;
+      sendAction("chooseOshinagaki", { deckCardId: oo, handCardId: oh });
+      break;
+    }
+    case "osh-skip": ui.oshOpt = null; ui.oshHand = null; sendAction("chooseOshinagaki", { deckCardId: null, handCardId: null }); break;
+    case "taste-accept": sendAction("chooseTasting", { accept: true }); break;
+    case "taste-decline": sendAction("chooseTasting", { accept: false }); break;
+    case "myoga-select": ui.myogaTarget = arg; renderRoom(true); break;
+    case "myoga-use": {
+      var mt = ui.myogaTarget; ui.myogaTarget = null;
+      if (RV.myogaCard && mt) sendAction("useMyoga", { myogaId: RV.myogaCard.id, cardId: mt });
+      break;
+    }
     case "bonus-mode": ui.bonusMode = arg ? arg : null; ui.selected = null; ui.target = null; renderRoom(true); break;
     case "bonus-pass": sendAction("bonusPass", {}); break;
     case "spoon-confirm":
